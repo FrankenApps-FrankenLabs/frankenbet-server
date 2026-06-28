@@ -88,8 +88,8 @@ app.post('/api/spin', (req, res) => {
   const { bet, freeSpins } = req.body;
   const betAmount = parseFloat(bet);
 
-  if (!betAmount || betAmount < 1 || betAmount > 3) {
-    return res.status(400).json({ error: 'Invalid bet. Must be 1, 2, or 3 LCAI.' });
+  if (!betAmount || betAmount < 1 || betAmount > 10) {
+    return res.status(400).json({ error: 'Invalid bet. Must be between 1 and 10 tokens.' });
   }
 
   // Spin 5 reels
